@@ -21,12 +21,10 @@
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -36,10 +34,10 @@
   ],
   "scripts": {
     "dev": "run-s watch",
-    "build": "pkg build --strict --check --clean",
+    "build": "plugin-kit verify-package --silent && pkg-utils build --strict --check --clean",
     "lint": "eslint .",
-    "prepublishOnly": "pnpm build",
-    "watch": "pkg watch --strict",
+    "prepublishOnly": "pnpm run build",
+    "watch": "pkg-utils watch --strict",
     "format": "prettier --write --cache --ignore-unknown .",
     "link-watch": "plugin-kit link-watch",
     "typecheck": "tsc --noEmit"
@@ -47,14 +45,14 @@
   "dependencies": {
     "@sanity/icons": "^3.7.4",
     "@sanity/incompatible-plugin": "^1.0.5",
-    "@sanity/studio-secrets": "^3.0.2",
+    "@sanity/studio-secrets": "^5.0.1",
     "@sanity/ui": "^2.1.4",
     "swr": "^2.2.5"
   },
   "devDependencies": {
-    "@sanity/pkg-utils": "^6.7.1",
-    "@sanity/plugin-kit": "^4.0.5",
-    "@types/react": "^18.2.79",
+    "@sanity/pkg-utils": "^14.3.5",
+    "@sanity/plugin-kit": "^12.0.0",
+    "@types/react": "^19.3.3",
     "@typescript-eslint/eslint-plugin": "^7.7.0",
     "@typescript-eslint/parser": "^7.7.0",
     "eslint": "^9.0.0",
@@ -66,11 +64,11 @@
     "npm-run-all": "^4.1.5",
     "prettier": "^3.2.5",
     "prettier-plugin-packagejson": "^2.5.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "sanity": "^3.38.0",
-    "styled-components": "^6.1.8",
-    "typescript": "^5.4.5"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0",
+    "typescript": "^6.0.3"
   },
   "eslintConfig": {
     "root": true,
@@ -96,12 +94,25 @@
     ]
   },
   "peerDependencies": {
-    "react": "^18.3 || ^19",
-    "react-dom": "^18.3 || ^19",
-    "sanity": "^3 || ^4.0.0-0",
-    "styled-components": "^6"
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0",
+    "styled-components": "^6.1.15"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
+  },
+  "sanityPlugin": {
+    "verifyPackage": {
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
   }
 }
