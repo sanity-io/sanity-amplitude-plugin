@@ -92,7 +92,8 @@ function ExperimentsSelector(props: ObjectInputProps) {
           <DeploymentsListTooltip selectedExperiment={selectedExperiment}>
             <Select
               readOnly={isLoading}
-              {...elementProps}
+              // @sanity/ui 2 resolves the workspace's hoisted @types/react 18, which has no `anchorName`
+              {...(elementProps as Omit<typeof elementProps, 'style'>)}
               onChange={handleChangeExperiment}
               value={props.value?.key || 'null'}
             >
